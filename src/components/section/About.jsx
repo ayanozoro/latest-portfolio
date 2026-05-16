@@ -9,10 +9,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
   const codeProfileRef = useRef(null);
-  const leftContentRef = useRef(null); // NEW: Ref for the left side content
+  const leftContentRef = useRef(null);
 
   useEffect(() => {
-    // Animate Right Side: CodeProfile card
     gsap.fromTo(
       codeProfileRef.current,
       { opacity: 0, y: 50, rotation: -3 },
@@ -29,7 +28,6 @@ const About = () => {
       }
     );
 
-    // NEW: Animate Left Side Content with a stagger effect
     const leftElements = gsap.utils.toArray(leftContentRef.current.children);
     gsap.fromTo(
       leftElements,
@@ -39,7 +37,7 @@ const About = () => {
         x: 0,
         duration: 0.8,
         ease: "power2.out",
-        stagger: 0.2, // This creates the cool, sequential animation
+        stagger: 0.2, 
         scrollTrigger: {
           trigger: leftContentRef.current,
           start: "top 80%",
@@ -47,7 +45,6 @@ const About = () => {
       }
     );
 
-    // Hover tilt effect for CodeProfile (remains the same)
     const cp = codeProfileRef.current;
     cp.addEventListener("mousemove", (e) => {
       const rect = cp.getBoundingClientRect();
@@ -76,11 +73,10 @@ const About = () => {
       id="about"
       className="relative min-h-screen text-gray-300 p-6 flex flex-col items-center justify-center"
     >
-      {/* Main content grid */}
       <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-        {/* Left Side – About Content (Now Animated) */}
+   
         <div
-          ref={leftContentRef} // NEW: Attaching the ref here
+          ref={leftContentRef} 
           className="flex flex-col justify-center space-y-6 px-4 text-center md:text-left max-w-lg mx-auto"
         >
           <h2 className="text-3xl font-bold text-pink-400">About Me</h2>
@@ -116,7 +112,7 @@ const About = () => {
           </p>
           <div>
             <a
-              href="https://drive.google.com/file/d/1eZbwUd1XKjUwMX122LABPzD5KpEcsEZA/view?usp=sharing"
+              href="https://drive.google.com/file/d/1apqF2ZqfxJWmhtDiEX0GEXWjrikjoWml/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block px-6 py-3 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-semibold rounded-lg shadow-lg hover:opacity-90 hover:scale-105 transform transition-all duration-300"
@@ -126,7 +122,6 @@ const About = () => {
           </div>
         </div>
 
-        {/* Right Side – Code Profile Card (Animated) */}
         <div
           ref={codeProfileRef}
           className="flex items-center justify-center px-4 cursor-grab hover:cursor-grabbing"
@@ -135,7 +130,6 @@ const About = () => {
         </div>
       </div>
 
-      {/* Coding Stats Card – static, no animation */}
       <div className="w-full m-10 flex justify-center px-4">
         <CodingStats />
       </div>

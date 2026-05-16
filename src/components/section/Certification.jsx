@@ -75,7 +75,7 @@ const AnimatedCertCard = ({ cert }) => {
     >
       <MagicContainer className="flex flex-col items-center justify-center text-center rounded-xl shadow-lg backdrop-blur-md border border-white/10 hover:border-indigo-500/50 transition-all duration-500 hover:scale-[1.02]">
         <div className="p-8 sm:p-10 bg-black/90 rounded-2xl relative overflow-hidden group">
-          {/* Added pointer-events-none here */}
+     
           <div className="absolute inset-0 rounded-2xl border border-transparent group-hover:border-indigo-400/40 transition duration-500 pointer-events-none"></div>
 
           <div className="flex justify-center mb-6">

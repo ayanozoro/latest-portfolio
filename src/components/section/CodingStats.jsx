@@ -1,7 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 
-/* ── Data ── */
 const PLATFORMS = [
   {
     id: "leetcode",
@@ -53,7 +52,6 @@ const PLATFORMS = [
   },
 ];
 
-/* ── Animated counter ── */
 function Counter({ target, suffix, active, delay = 0 }) {
   const [val, setVal] = useState(0);
   useEffect(() => {
@@ -76,7 +74,6 @@ function Counter({ target, suffix, active, delay = 0 }) {
   return <>{val.toLocaleString()}{suffix}</>;
 }
 
-/* ── Typewriter ── */
 function Typewriter({ text, active, speed = 55 }) {
   const [displayed, setDisplayed] = useState("");
   useEffect(() => {
@@ -93,7 +90,6 @@ function Typewriter({ text, active, speed = 55 }) {
   return <>{displayed}<span style={{ opacity: displayed.length < text.length ? 1 : 0 }}>_</span></>;
 }
 
-/* ── Platform Card ── */
 function PlatformCard({ p, index, visible }) {
   const [hovered, setHovered] = useState(false);
   const active = visible;
@@ -112,7 +108,6 @@ function PlatformCard({ p, index, visible }) {
         width: "100%",
       }}
     >
-      {/* Outer glow */}
       <div style={{
         position: "absolute", inset: -1,
         borderRadius: 4,
@@ -121,7 +116,6 @@ function PlatformCard({ p, index, visible }) {
         pointerEvents: "none",
       }} />
 
-      {/* Card shell */}
       <div style={{
         position: "relative",
         background: "rgba(8,12,20,0.95)",
@@ -132,13 +126,11 @@ function PlatformCard({ p, index, visible }) {
         boxShadow: hovered ? `0 0 40px rgba(${p.accentRgb},0.12), inset 0 0 40px rgba(${p.accentRgb},0.03)` : "none",
       }}>
 
-        {/* Scanline overlay */}
         <div style={{
           position: "absolute", inset: 0, pointerEvents: "none", zIndex: 10,
           background: "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px)",
         }} />
 
-        {/* Top bar */}
         <div style={{
           display: "flex", alignItems: "center", justifyContent: "space-between",
           padding: "10px 16px",
@@ -162,10 +154,8 @@ function PlatformCard({ p, index, visible }) {
           </span>
         </div>
 
-        {/* Body */}
         <div style={{ padding: "24px 20px 20px" }}>
 
-          {/* Icon + name */}
           <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 24 }}>
             <div style={{
               width: 48, height: 48, borderRadius: 4,
@@ -188,11 +178,10 @@ function PlatformCard({ p, index, visible }) {
             </div>
           </div>
 
-          {/* Stats rows */}
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {p.stats.map((s, i) => (
               <div key={s.label}>
-                {/* Label line */}
+              
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 5 }}>
                   <span style={{ fontSize: 10, color: "#64748b", letterSpacing: "0.1em", textTransform: "uppercase" }}>
                     {s.label}
@@ -201,7 +190,7 @@ function PlatformCard({ p, index, visible }) {
                     <Counter target={s.value} suffix={s.suffix} active={active} delay={i * 200 + 400} />
                   </span>
                 </div>
-                {/* Mini progress bar */}
+       
                 <div style={{ height: 2, background: "rgba(255,255,255,0.05)", borderRadius: 1, overflow: "hidden" }}>
                   <div style={{
                     height: "100%",
@@ -215,10 +204,8 @@ function PlatformCard({ p, index, visible }) {
             ))}
           </div>
 
-          {/* Divider */}
           <div style={{ height: 1, background: `rgba(${p.accentRgb},0.12)`, margin: "20px 0" }} />
 
-          {/* View Profile button */}
           <a
             href={p.url}
             style={{
@@ -246,7 +233,6 @@ function PlatformCard({ p, index, visible }) {
   );
 }
 
-/* ── Main section ── */
 const CodingStats = () => {
   const [visible, setVisible] = useState(false);
   const ref = useRef(null);
@@ -273,7 +259,6 @@ const CodingStats = () => {
         fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
       }}
     >
-      {/* Background grid */}
       <div style={{
         position: "absolute", inset: 0, zIndex: 0, pointerEvents: "none",
         backgroundImage: `
@@ -283,7 +268,6 @@ const CodingStats = () => {
         backgroundSize: "40px 40px",
       }} />
 
-      {/* Glow blobs */}
       <div style={{ position: "absolute", inset: 0, zIndex: 0, pointerEvents: "none" }}>
         <div style={{ position: "absolute", top: "10%", left: "5%", width: 400, height: 400, borderRadius: "50%", background: "radial-gradient(circle, rgba(249,115,22,0.07) 0%, transparent 70%)" }} />
         <div style={{ position: "absolute", top: "20%", right: "5%", width: 400, height: 400, borderRadius: "50%", background: "radial-gradient(circle, rgba(96,165,250,0.07) 0%, transparent 70%)" }} />
@@ -292,14 +276,12 @@ const CodingStats = () => {
 
       <div style={{ position: "relative", zIndex: 1, maxWidth: 1100, margin: "0 auto" }}>
 
-        {/* Heading */}
         <div style={{
           marginBottom: 52, textAlign: "center",
           opacity: visible ? 1 : 0,
           transform: visible ? "translateY(0)" : "translateY(-16px)",
           transition: "opacity 0.6s ease, transform 0.6s ease",
         }}>
-          {/* Terminal prompt */}
           
 
           <h2 style={{ fontSize: "clamp(26px,5vw,50px)", fontWeight: 800, color: "#f1f5f9", margin: 0, letterSpacing: "-0.01em" }}>
@@ -320,7 +302,6 @@ const CodingStats = () => {
           </div>
         </div>
 
-        {/* Cards */}
         <div style={{
           size : "100%", borderRadius: 6, padding: 20,
           display: "grid",
@@ -333,7 +314,6 @@ const CodingStats = () => {
           ))}
         </div>
 
-        {/* Footer line */}
         <div style={{
           marginTop: 40, textAlign: "center",
           fontSize: 11, color: "#1e293b", letterSpacing: "0.1em",
