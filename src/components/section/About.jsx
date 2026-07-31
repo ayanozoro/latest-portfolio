@@ -37,7 +37,7 @@ const About = () => {
         x: 0,
         duration: 0.8,
         ease: "power2.out",
-        stagger: 0.2, 
+        stagger: 0.2,
         scrollTrigger: {
           trigger: leftContentRef.current,
           start: "top 80%",
@@ -74,9 +74,9 @@ const About = () => {
       className="relative min-h-screen text-gray-300 p-6 flex flex-col items-center justify-center"
     >
       <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-   
+
         <div
-          ref={leftContentRef} 
+          ref={leftContentRef}
           className="flex flex-col justify-center space-y-6 px-4 text-center md:text-left max-w-lg mx-auto"
         >
           <h2 className="text-3xl font-bold text-pink-400">About Me</h2>
@@ -112,7 +112,7 @@ const About = () => {
           </p>
           <div>
             <a
-              href="https://drive.google.com/file/d/1apqF2ZqfxJWmhtDiEX0GEXWjrikjoWml/view?usp=sharing"
+              href="https://drive.google.com/file/d/1y6vlD09k7riML4SC8BTDvr1wj_o0uLKQ/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block px-6 py-3 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-semibold rounded-lg shadow-lg hover:opacity-90 hover:scale-105 transform transition-all duration-300"

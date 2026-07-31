@@ -7,7 +7,6 @@ const Projects = () => {
   const fullstackCanvasRef = useRef(null);
   const upcomingCanvasRef = useRef(null);
 
-  // ✅ Project Data
   const frontendProjects = [
     {
       image: "/MoviesWatch.jpeg",
@@ -31,6 +30,24 @@ const Projects = () => {
 
   const fullstackProjects = [
     {
+      image: "/openmesh.png",
+      tags: "Full Stack",
+      title: "OpenMesh",
+      description:
+        "Privacy-first, peer-to-peer local file sharing platform. Share files, folders, and text across devices on your local network — no cloud storage, no accounts, no limits.",
+      github: "https://github.com/ayanozoro/openMesh",
+      live: "https://open-local-share.netlify.app/",
+    },
+    {
+      image: "/collab.png",
+      tags: "Full Stack",
+      title: "Collab Board",
+      description:
+        "A real-time collaborative workspace allowing multiple users to plan projects on an interactive board with built-in live audio sharing.",
+      github: "https://github.com/ayanozoro/collab-board",
+      live: "https://college-club-jade.vercel.app/",
+    },
+    {
       image: "/clgevnt.png",
       tags: "Full Stack",
       title: "College Event Management System",
@@ -47,8 +64,7 @@ const Projects = () => {
         "A real-time chat app with WebSockets and MongoDB supporting instant messaging, authentication, and dark/light mode.",
       github: "https://github.com/ayanozoro/chat-application",
       live: "https://chat-on-4fl9.onrender.com/login",
-    },
-    
+    }
   ];
 
   const upcomingProjects = [
@@ -61,7 +77,7 @@ const Projects = () => {
       github: "", // placeholder
       live: "", // placeholder
     },
-    
+
   ];
 
   // 🔥 Wave Canvas Animation
@@ -165,46 +181,46 @@ const Projects = () => {
         { ref: upcomingCanvasRef, title: "Upcoming Projects 🚀", color: "text-purple-300", data: upcomingProjects },
       ].map((section, idx) => (
         <section
-  key={idx}
-  className="relative w-full min-h-[60vh] mb-24 px-4 sm:px-8 lg:px-16"
->
-  {/* 🔥 Canvas behind content */}
-  <canvas
-    ref={section.ref}
-    className="absolute inset-0 w-full h-full z-0 pointer-events-none"
-  />
+          key={idx}
+          className="relative w-full min-h-[60vh] mb-24 px-4 sm:px-8 lg:px-16"
+        >
+          {/* 🔥 Canvas behind content */}
+          <canvas
+            ref={section.ref}
+            className="absolute inset-0 w-full h-full z-0 pointer-events-none"
+          />
 
-  {/* Content above canvas */}
-  <div className="relative z-10">
-    <h2
-      className={`text-2xl sm:text-3xl font-semibold ${section.color} mb-10 `}
-    >
-      {section.title}
-    </h2>
+          {/* Content above canvas */}
+          <div className="relative z-10">
+            <h2
+              className={`text-2xl sm:text-3xl font-semibold ${section.color} mb-10 `}
+            >
+              {section.title}
+            </h2>
 
-    {/* ✅ Responsive flex grid */}
-    <div className="flex flex-wrap justify-center gap-6">
-      {section.data.map((project, idx) => (
-  <motion.div
-    key={idx}
-    className="w-full sm:w-[45%] lg:w-[40%] flex justify-center flex-grow"
-    animate={{
-      y: ["0%", "-3%", "0%"], // floating effect
-      rotate: ["0deg", "1deg", "0deg"], // subtle rotation
-    }}
-    transition={{
-      duration: 4,
-      repeat: Infinity,
-      repeatType: "reverse",
-      ease: "easeInOut",
-    }}
-  >
-    <ProjectCard {...project} />
-  </motion.div>
-))}
-    </div>
-  </div>
-</section>
+            {/* ✅ Responsive flex grid */}
+            <div className="flex flex-wrap justify-center gap-6">
+              {section.data.map((project, idx) => (
+                <motion.div
+                  key={idx}
+                  className="w-full sm:w-[45%] lg:w-[40%] flex justify-center flex-grow"
+                  animate={{
+                    y: ["0%", "-3%", "0%"], // floating effect
+                    rotate: ["0deg", "1deg", "0deg"], // subtle rotation
+                  }}
+                  transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    repeatType: "reverse",
+                    ease: "easeInOut",
+                  }}
+                >
+                  <ProjectCard {...project} />
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
 
       ))}
     </div>
